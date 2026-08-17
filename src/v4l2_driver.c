@@ -88,6 +88,8 @@ int v4l2_sfmt(int fd, uint32_t pfmt) {
 int v4l2_gfmt(int fd) {
   // set fmt
   struct v4l2_format fmt;
+  memset(&fmt, 0, sizeof(fmt));
+  fmt.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
   if (ioctl(fd, VIDIOC_G_FMT, &fmt) == -1) {
     fprintf(stderr, "Unable to get format\n");
     return -1;
